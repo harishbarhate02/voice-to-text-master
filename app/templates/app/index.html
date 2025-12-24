@@ -1,0 +1,97 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+
+<div class="jumbotron">
+    <h1>Voice to Text Converter</h1>
+    <p class="lead">Click the button below to start recording your voice. Once finished, you can download the transcript as a PDF.</p>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="form-group">
+            <button id="start-btn" class="btn btn-success btn-lg">Start Recording</button>
+            <button id="stop-btn" class="btn btn-danger btn-lg" disabled>Stop Recording</button>
+            <p id="status" class="text-muted" style="margin-top: 10px;">Click "Start Recording" to begin.</p>
+        </div>
+        
+        <form action="{% url 'generate_pdf' %}" method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <textarea id="transcript" name="text" class="form-control" rows="10" placeholder="Your speech will appear here..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Download as PDF</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const startBtn = document.getElementById('start-btn');
+    const stopBtn = document.getElementById('stop-btn');
+    const status = document.getElementById('status');
+    const transcriptArea = document.getElementById('transcript');
+
+    let recognition;
+
+    if ('webkitSpeechRecognition' in window) {
+        recognition = new webkitSpeechRecognition();
+        recognition.continuous = true;
+        recognition.interimResults = true;
+
+        recognition.onstart = () => {
+            status.textContent = 'Listening...';
+            startBtn.disabled = true;
+            stopBtn.disabled = false;
+        };
+
+        recognition.onerror = (event) => {
+            status.textContent = 'Error occurred in recognition: ' + event.error;
+        };
+
+        recognition.onend = () => {
+            status.textContent = 'Recording stopped. Click "Start" to resume.';
+            startBtn.disabled = false;
+            stopBtn.disabled = true;
+        };
+
+        recognition.onresult = (event) => {
+            let finalTranscript = '';
+            let interimTranscript = '';
+
+            for (let i = event.resultIndex; i < event.results.length; ++i) {
+                if (event.results[i].isFinal) {
+                    finalTranscript += event.results[i][0].transcript;
+                } else {
+                    interimTranscript += event.results[i][0].transcript;
+                }
+            }
+            
+            // Append new final results to existing text (optional, or just replace)
+            // For simplicity here, we update based on current session.
+            // A more robust way is to just keep appending to value.
+            
+            // Actually, because we might edit the text manually, we should be careful about overwriting.
+            // Let's just append final results to what's already there? 
+            // The standard way is to show ongoing results.
+            // Let's stick to a simple append approach for final text.
+             if (finalTranscript) {
+                 transcriptArea.value += finalTranscript + ' ';
+             }
+        };
+
+        startBtn.addEventListener('click', () => {
+            recognition.start();
+        });
+
+        stopBtn.addEventListener('click', () => {
+            recognition.stop();
+        });
+
+    } else {
+        status.textContent = 'Web Speech API is not supported in this browser. Please use Chrome.';
+        startBtn.disabled = true;
+        stopBtn.disabled = true;
+    }
+</script>
+
+{% endblock %}

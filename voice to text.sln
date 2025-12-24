@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.6.33723.286
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{888888A0-9F3D-457C-B088-3A5042F75D52}") = "voice to text", "voice to text.pyproj", "{FA58467B-6062-41BE-9EA0-B2E27AA2F34D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FA58467B-6062-41BE-9EA0-B2E27AA2F34D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FA58467B-6062-41BE-9EA0-B2E27AA2F34D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FA58467B-6062-41BE-9EA0-B2E27AA2F34D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FA58467B-6062-41BE-9EA0-B2E27AA2F34D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3D3D467E-3284-454B-A979-F4F45D9BE551}
+	EndGlobalSection
+EndGlobal
