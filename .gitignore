@@ -366,3 +366,9 @@ FodyWeavers.xsd
 backend/uploads/
 *.pdf
 frontend/dist/
+
+# Environment variables
+.env
+backend/.env
+frontend/.env
+.venv/

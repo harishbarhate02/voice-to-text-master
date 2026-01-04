@@ -7,7 +7,10 @@ import io
 from xhtml2pdf import pisa
 
 app = Flask(__name__)
-CORS(app)
+
+# Configure CORS with environment variable support
+cors_origin = os.environ.get('CORS_ORIGIN', '*')
+CORS(app, resources={r"/*": {"origins": cors_origin}})
 
 # Ensure upload directory exists
 UPLOAD_FOLDER = 'uploads'
@@ -89,4 +92,5 @@ def transcribe():
              return jsonify({'error': f'Transcription failed: {str(e)}'}), 500
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    port = int(os.environ.get('PORT', 5000))
+    app.run(host='0.0.0.0', port=port, debug=False)

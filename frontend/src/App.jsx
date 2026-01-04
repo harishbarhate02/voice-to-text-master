@@ -66,7 +66,7 @@ function App() {
     formData.append('file', file)
 
     try {
-      const response = await axios.post('http://127.0.0.1:5000/transcribe', formData, {
+      const response = await axios.post(`${import.meta.env.VITE_API_URL}/transcribe`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' }
       })
       setText(prev => prev + (prev ? '\n\n' : '') + response.data.text)
@@ -80,7 +80,7 @@ function App() {
   const downloadPDF = async () => {
     if (!text) return
     try {
-      const response = await axios.post('http://127.0.0.1:5000/generate-pdf', { text }, {
+      const response = await axios.post(`${import.meta.env.VITE_API_URL}/generate-pdf`, { text }, {
         responseType: 'blob'
       })
       const url = window.URL.createObjectURL(new Blob([response.data]))
